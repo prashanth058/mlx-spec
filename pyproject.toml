@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mlx-spec"
+version = "0.2.0"
+description = "Native Qwen3.5 MTP speculative decoding, 16k dynamic vocabulary slicing, 1-copy hybrid GatedDeltaNet rollback, and Metal-tuned n-gram lookup for Apple Silicon MLX."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "mlx>=0.30.0",
+    "mlx-lm>=0.30.0",
+    "huggingface-hub>=0.25.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+bench = [
+    "pymupdf>=1.24.0",
+    "scipy>=1.13.0",
+]
+grammar = [
+    "llguidance>=0.7.0",
+]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[project.scripts]
+mlx-spec-bench = "mlx_spec.benchmarks.run_bench:main"
+mlx-spec-extractbench = "mlx_spec.benchmarks.bench_extractbench:main"
+mlx-spec-extractbench-mtp = "mlx_spec.benchmarks.bench_extractbench_mtp:main"
+mlx-spec-mtp-bench = "mlx_spec.benchmarks.bench_mtp:main"
+mlx-spec-profile = "mlx_spec.benchmarks.profile_roofline:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mlx_spec*"]
