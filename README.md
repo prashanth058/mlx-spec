@@ -71,7 +71,6 @@ pytest -v
 
 * Tested on dense `Qwen3.5-4B` (dense `9B`/`27B` share the same layout); sparse MoE (`35B-A3B`) MTP is not wired yet.
 * Greedy decoding (`temp = 0.0`) only for now; stochastic rejection sampling (`temp > 0`) is next.
-* `MTPAttentionWithCapture` and `CitationSpanHead` ([mtp_qwen35.py](mlx_spec/mtp_qwen35.py)) provide the draft-layer attention capture/inference path, without trained citation weights yet.
 * ExtractBench runs cover born-digital PDFs with embedded text (`115/252` in `short`); scanned image-only PDFs require OCR/VLM vision encoding.
 
 ## License

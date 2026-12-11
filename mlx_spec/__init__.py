@@ -3,7 +3,7 @@
 from .engine import GenerationResult, SpeculativeEngine, SpeculativeStats
 from .mtp_engine import MTPBenchmarkStats, MTPSpeculativeEngine
 from .mtp_loader import fetch_mtp_weights
-from .mtp_qwen35 import CitationSpanHead, Qwen35MTPHead
+from .mtp_qwen35 import Qwen35MTPHead
 from .proposers.base import CompositeProposer, DraftProposal, DraftProposer
 from .proposers.grammar import GrammarConstraint, JSONSchemaFastForwardProposer
 from .proposers.mtp import DynamicVocabSlicer, RestrictedVocabView
@@ -13,7 +13,6 @@ __version__ = "0.2.0"
 
 __all__ = [
     "__version__",
-    "CitationSpanHead",
     "CompositeProposer",
     "DraftProposal",
     "DraftProposer",

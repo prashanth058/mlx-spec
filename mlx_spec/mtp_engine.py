@@ -1,8 +1,7 @@
 """End-to-end Apple MLX MTP speculative decoding engine with:
   1. Native Qwen3.5 `mtp.*` draft head (8-bit quantized or BF16),
   2. Per-request 16k dynamic restricted `lm_head` vocabulary slicing,
-  3. Zero-target-replay 1-copy hybrid `GatedDeltaNet` (`ArraysCache`) rollback,
-  4. Optional draft-layer attention capture for zero-extra-call word citations.
+  3. Zero-target-replay 1-copy hybrid `GatedDeltaNet` (`ArraysCache`) rollback.
 """
 
 from __future__ import annotations
@@ -283,7 +282,6 @@ class MTPSpeculativeEngine:
         schema_tokens: Sequence[int] = (),
         enable_thinking: bool = False,
         prefill_step_size: int = 2048,
-        capture_citation_heads: Sequence[int] | None = None,
     ) -> GenerationResult:
         """Lossless speculative decoding using the native Qwen3.5 MTP draft head + 16k vocab slicing."""
         from mlx_lm.models.cache import make_prompt_cache  # type: ignore
@@ -366,9 +364,7 @@ class MTPSpeculativeEngine:
 
             for _ in range(k_budget):
                 emb = embed_layer(mx.array([[d_tok]], dtype=mx.uint32))
-                mtp_out, _attn = self.mtp_head(
-                    emb, d_hidden, cache=mtp_cache, capture_heads=capture_citation_heads
-                )
+                mtp_out = self.mtp_head(emb, d_hidden, cache=mtp_cache)
                 if vocab_view is not None:
                     d_logits = vocab_view.project(mtp_out)
                     local_id = int(mx.argmax(d_logits[0, 0]).item())
